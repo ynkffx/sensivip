@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENSI VIP PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loginPage" class="container">
+        <h1>🔐 ACCÈS PRIVÉ</h1>
+        <p>Entrez votre code VIP</p>
+        <input type="password" id="accessCode" placeholder="Code secret...">
+        <button onclick="checkCode()">DÉBLOQUER</button>
+    </div>
+
+    <div id="appPage" class="container" style="display:none">
+        <h1 style="color:#ff0000">SENSI VIP 🔥</h1>
+        <select id="phoneModel">
+            <option value="max">iPhone 13/14/15 Pro Max</option>
+            <option value="pro">iPhone 11/12 Pro/13</option>
+            <option value="small">iPhone 8/X/XR/SE</option>
+        </select>
+        <button onclick="generer()">GÉNÉRER RÉGLAGES</button>
+        <div id="resultBox" class="result" style="display:none">
+            <h3>RÉSULTATS :</h3>
+            <div id="data"></div>
+            <p style="color:#00ff00; font-weight:bold;">Vitesse Curseur : 120</p>
+            <button onclick="openGame()" style="background:#222">LANCER LE JEU</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
