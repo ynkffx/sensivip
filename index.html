@@ -3,270 +3,152 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>F1N4L.X Private Access</title>
+    <title>F1N4L.X - PRIVATE ACCESS</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        :root { --main-red: #ff0000; --dark-bg: #050505; --card-bg: #0d0d0d; --neon-red: 0 0 15px rgba(255, 0, 0, 0.7); --neon-green: 0 0 10px rgba(0, 255, 0, 0.7); }
-        body { background-color: var(--dark-bg); color: white; font-family: 'Arial Black', sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+        :root { --main-red: #ff0000; --dark-bg: #050505; --card-bg: #0d0d0d; --neon-red: 0 0 15px rgba(255, 0, 0, 0.7); }
+        body { background-color: var(--dark-bg); color: white; font-family: 'Arial Black', sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
         
-        /* Écran de Verrouillage (PRIVATE ACCESS ONLY) */
-        #lockScreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2000; transition: 0.5s; text-align: center; }
+        /* Écran de Verrouillage */
+        #lockScreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 2000; transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1); text-align: center; }
         .lock-logo { font-size: 30px; letter-spacing: 5px; text-shadow: var(--neon-red); margin-bottom: 30px; }
         .lock-logo span { color: var(--main-red); }
-        input[type=password] { background: #1a1a1a; border: 1px solid #333; color: white; padding: 15px; border-radius: 8px; font-size: 16px; text-align: center; width: 250px; outline: none; transition: 0.3s; margin-bottom: 15px; }
-        input[type=password]:focus { border-color: var(--main-red); box-shadow: var(--neon-red); }
-        .unlock-btn { background: #333; border: 1px solid #555; color: #888; padding: 10px 30px; border-radius: 5px; cursor: pointer; text-transform: uppercase; font-size: 12px; font-weight: bold; }
-        .unlock-btn:active { background: #444; }
-        .access-denied { background: var(--main-red) !important; color: white !important; border-color: var(--main-red) !important; }
-        .access-granted { background: #00ff00 !important; color: white !important; border-color: #00ff00 !important; box-shadow: var(--neon-green) !important; }
-        .lock-footer { font-size: 10px; color: #333; margin-top: 50px; font-family: monospace; }
-        
-        /* Contenu Principal (Caché par défaut) */
-        header { width: 100%; padding: 20px 0; text-align: center; background: linear-gradient(to bottom, #1a0000, transparent); border-bottom: 1px solid #300000; }
-        .logo { font-size: 24px; font-weight: 900; letter-spacing: 3px; text-shadow: var(--neon-red); }
-        .logo span { color: var(--main-red); }
-        .container { width: 90%; max-width: 420px; padding: 20px 0; display: none; } /* Caché avant déverrouillage */
+        input[type=password] { background: #1a1a1a; border: 1px solid #333; color: white; padding: 15px; border-radius: 8px; font-size: 16px; text-align: center; width: 250px; outline: none; margin-bottom: 15px; }
+        .unlock-btn { background: #222; border: 1px solid #444; color: #fff; padding: 12px 30px; border-radius: 5px; cursor: pointer; text-transform: uppercase; font-size: 12px; font-weight: bold; transition: 0.3s; }
+        .access-granted { background: #00ff00 !important; border-color: #00ff00 !important; }
 
-        /* Styles Communs */
+        /* App */
+        header { width: 100%; padding: 20px 0; text-align: center; background: linear-gradient(to bottom, #1a0000, transparent); border-bottom: 1px solid #300000; }
+        .logo { font-size: 24px; letter-spacing: 3px; text-shadow: var(--neon-red); }
+        .logo span { color: var(--main-red); }
+        .container { width: 90%; max-width: 420px; padding: 20px 0; display: none; }
+
         .sensi-card { background: var(--card-bg); border-radius: 12px; padding: 20px; margin-bottom: 20px; border-left: 4px solid var(--main-red); box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
         
-        /* Sélection du Téléphone */
-        select { width: 100%; background: #1a1a1a; border: 1px solid #333; color: white; padding: 15px; border-radius: 8px; font-size: 14px; outline: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
-        select:focus { border-color: var(--main-red); box-shadow: 0 0 5px rgba(255, 0, 0, 0.4); }
-        
-        /* Boutons d'optimisation */
-        .opti-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
-        .opti-btn { background: #151515; border: 1px solid #222; padding: 18px; border-radius: 10px; text-align: center; transition: 0.2s; cursor: pointer; user-select: none; }
-        .opti-btn i { font-size: 20px; color: var(--main-red); margin-bottom: 10px; display: block; }
-        .opti-btn:active { background: #300000; border-color: var(--main-red); transform: translateY(2px); }
-        
-        /* Section Résultats (PRIVATE SETUP) */
-        #setupArea { display: none; border: 1px dashed gold; text-align: center; }
-        #setupArea h3 { color: gold; margin: 0 0 10px 0; font-size: 14px; text-transform: uppercase; }
-        #setupArea h3 span { color: white; text-transform: none; font-size: 13px; }
-        .sensi-item { font-size: 12px; margin: 5px 0; font-family: monospace; }
-        .sensi-label { color: #888; }
-        .sensi-value { color: white; font-weight: bold; }
-        .one-tap-glow { color: #00ff00; text-shadow: var(--neon-green); }
-        .dpi-item { font-size: 13px; margin: 10px 0; border: 1px solid #333; padding: 5px; border-radius: 5px; }
+        select { width: 100%; background: #1a1a1a; border: 1px solid #333; color: white; padding: 15px; border-radius: 8px; font-size: 14px; outline: none; appearance: none; -webkit-appearance: none; }
+        optgroup { background: #000; color: var(--main-red); font-style: normal; }
 
-        /* Bouton Lancement */
-        .launch-btn { width: 100%; background: var(--main-red); color: white; padding: 18px 0; border: none; border-radius: 5px; font-weight: 900; font-size: 16px; margin-top: 25px; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; box-shadow: var(--neon-red); display: block; text-align: center; outline: none; transition: 0.2s; }
-        .launch-btn:active { transform: scale(0.98); }
-        
-        .status { font-size: 10px; color: #555; margin-top: 15px; text-align: center; font-family: monospace; min-height: 12px; }
-        .active-glow { color: #00ff00 !important; text-shadow: 0 0 8px #00ff00; }
+        .opti-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .opti-btn { background: #151515; border: 1px solid #222; padding: 18px; border-radius: 10px; text-align: center; cursor: pointer; }
+        .opti-btn i { font-size: 20px; color: var(--main-red); margin-bottom: 10px; display: block; }
+
+        #setupArea { display: none; border: 1px dashed gold; margin-top: 20px; animation: fadeIn 0.5s; }
+        .res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; text-align: left; }
+        .res-item { font-size: 12px; font-family: monospace; }
+        .res-val { color: #00ff00; font-weight: bold; }
+
+        .launch-btn { width: 100%; background: var(--main-red); color: white; padding: 18px; border: none; border-radius: 5px; font-weight: 900; font-size: 16px; margin-top: 20px; cursor: pointer; box-shadow: var(--neon-red); }
+        .status { font-size: 10px; color: #555; margin-top: 15px; text-align: center; min-height: 12px; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body>
 
     <div id="lockScreen">
         <div class="lock-logo">F1N4L.X <span>VIP</span></div>
-        <p style="color:#666; font-size:12px; margin-top:-20px; margin-bottom:30px; letter-spacing:1px">PRIVATE ACCESS CODE REQUIRED</p>
-        <input type="password" id="accessCodeInput" placeholder="ACCESS CODE (IN BIO)" autocomplete="off">
-        <div id="unlockBtn" class="unlock-btn" onclick="checkCode()">UNLOCK VIP SETUP <i class="fas fa-key"></i></div>
-        <div class="lock-footer">© F1N4L.X Private Access | Verified Account</div>
+        <input type="password" id="accessCode" placeholder="ENTER PRIVATE CODE...">
+        <div class="unlock-btn" id="unlockBtn" onclick="checkCode()">UNLOCK ACCESS <i class="fas fa-key"></i></div>
     </div>
 
-    <header>
-        <div class="logo">F1N4L.X <span>PRIVATE ACCESS</span></div>
-    </header>
+    <header><div class="logo">F1N4L.X <span>SENSI</span></div></header>
 
     <div class="container" id="mainApp">
-        
         <div class="sensi-card">
-            <h3 style="color:#888; margin:0 0 10px 0; font-size:11px; text-transform:uppercase">1. Choose your device:</h3>
+            <h3 style="font-size:11px; color:#888;">SELECT DEVICE BRAND:</h3>
             <select id="deviceSelect" onchange="resetSetup()">
-                <option value="" disabled selected>-- CHOISISSEZ VOTRE MODÈLE --</option>
-                <option value="iphone_vip">iPHONE (ALL MODELS) | PRO sensi</option>
-                <option value="samsung_pro">SAMSUNG (ALL MODELS) | HIGH sensi</option>
-                <option value="xiaomi_extreme">XIAOMI / REDMI | EXTREME sensi</option>
-                <option value="android_generic">OTHER ANDROID | HIGH Sensi</option>
+                <option value="" disabled selected>-- CHOISIS TON MODÈLE --</option>
+                <optgroup label="APPLE">
+                    <option value="iphone">iPhone (Tous modèles)</option>
+                    <option value="iphone">iPad Pro/Air</option>
+                </optgroup>
+                <optgroup label="SAMSUNG">
+                    <option value="samsung">Série Galaxy S / A / M</option>
+                </optgroup>
+                <optgroup label="XIAOMI">
+                    <option value="xiaomi">Poco / Redmi / Mi</option>
+                </optgroup>
+                <optgroup label="AUTRES">
+                    <option value="android">Huawei / Honor / Google</option>
+                    <option value="android">Infinix / Tecno / Oppo</option>
+                </optgroup>
             </select>
         </div>
 
-        <div id="setupArea" class="sensi-card">
-            <h3>PRIVATE SETUP FOR <span id="deviceDisplay">...</span></h3>
-            
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:15px; text-align:left;">
-                <div class="sensi-item"><span class="sensi-label">General:</span> <span class="sensi-value one-tap-glow" id="resGeneral">...</span></div>
-                <div class="sensi-item"><span class="sensi-label">Red Dot:</span> <span class="sensi-value" id="resRedDot">...</span></div>
-                <div class="sensi-item"><span class="sensi-label">2x Scope:</span> <span class="sensi-value" id="res2x">...</span></div>
-                <div class="sensi-item"><span class="sensi-label">4x Scope:</span> <span class="sensi-value" id="res4x">...</span></div>
-                <div class="sensi-item"><span class="sensi-label">Sniper:</span> <span class="sensi-value" id="resSniper">...</span></div>
-                <div class="sensi-item"><span class="sensi-label">Free Camera:</span> <span class="sensi-value" id="resFree">...</span></div>
-            </div>
-
-            <div style="margin-top:20px; border-top:1px solid #222; padding-top:15px;">
-                <p id="resBouton" style="font-size:12px; color:white;">BUTTON SIZE: <span class="one-tap-glow" style="font-weight:bold; font-size:14px;">45%</span></p>
-                <div class="dpi-item"><span class="sensi-label" style="font-size:11px">VIP DPI / Dégagement:</span><br><span class="sensi-value" id="resDpi" style="font-size:15px">1200 DPI / Swipe Sec</span></div>
-            </div>
-            
-            <p style="color:gold; font-size:11px; margin-top:10px;">Technique recommandée : ONE TAP SEC ✅</p>
-        </div>
-
         <div class="opti-grid">
-            <div class="opti-btn" onclick="opti('REGEDIT')"><i class="fas fa-code"></i><span style="font-size: 11px;">REGEDIT V2</span></div>
-            <div class="opti-btn" onclick="opti('MACRO')"><i class="fas fa-crosshairs"></i><span style="font-size: 11px;">ULTRA MACRO</span></div>
+            <div class="opti-btn" onclick="act('REGEDIT')"><i class="fas fa-code"></i><span>REGEDIT</span></div>
+            <div class="opti-btn" onclick="act('MACRO')"><i class="fas fa-crosshairs"></i><span>MACRO</span></div>
         </div>
 
-        <button class="launch-btn" id="btnLaunch" onclick="generateAndLaunch()">
-            GENERATE PRIVATE SENSI <i class="fas fa-cogs"></i>
-        </button>
-        
-        <div class="status" id="log">SYSTEM STATUS: WAITING...</div>
+        <div id="setupArea" class="sensi-card">
+            <h3 style="color:gold; font-size:13px;">PRIVATE SETUP GENERATED ✅</h3>
+            <div class="res-grid">
+                <div class="res-item">Général: <span class="res-val" id="rGen">...</span></div>
+                <div class="res-item">Red Dot: <span class="res-val" id="rRed">...</span></div>
+                <div class="res-item">2x Scope: <span class="res-val" id="r2x">...</span></div>
+                <div class="res-item">4x Scope: <span class="res-val" id="r4x">...</span></div>
+                <div class="res-item">Sniper: <span class="res-val" id="rSnip">...</span></div>
+                <div class="res-item">Bouton: <span class="res-val" id="rBtn">...</span></div>
+            </div>
+            <div style="margin-top:15px; border-top:1px solid #333; padding-top:10px;">
+                <p id="rDpi" style="font-size:13px; color:gold; margin:0;"></p>
+            </div>
+        </div>
+
+        <button class="launch-btn" id="btnLaunch" onclick="generate()">GENERATE SENSI <i class="fas fa-cogs"></i></button>
+        <div class="status" id="log">WAITING FOR SELECTION...</div>
     </div>
 
     <script>
-        // Le code d'accès VIP pour ton site (celui que tu diras dans ta vidéo TikTok)
-        const SECRET_ACCESS_CODE = "f1n4l_x";
-
-        // --- Base de données : Tes Sensibilités exactes extraites des photos ---
-        const sensiDatabase = {
-            "iphone_vip": { 
-                general: "180", red: "170", x2: "165", x4: "180", sniper: "190", free: "180", bouton: "35% (Swipe Très Sec)",
-                dpi: "Standard (Pas de DPI)",
-                images: "i1,i2,i11" // Tes sensis iPhone
-            },
-            "samsung_pro": { 
-                general: "200", red: "138", x2: "190", x4: "124", sniper: "143", free: "200", bouton: "44%",
-                dpi: "580",
-                images: "i13,i17" // Tes sensis Android HIGH
-            },
-            "xiaomi_extreme": { 
-                general: "200", red: "96", x2: "169", x4: "153", sniper: "17", free: "25", bouton: "52% (Technique Swipe Sec)",
-                dpi: "600",
-                images: "i14,i18" // Tes sensis Android EXTREME
-            },
-            "android_generic": { 
-                general: "180", red: "137", x2: "181", x4: "158", sniper: "125", free: "139", bouton: "45%",
-                dpi: "DPI OPTIMISÉ: 550",
-                images: "i19,i12" // Tes sensis Android HIGH
-            }
+        const PASS = "f1n4l_x";
+        
+        const data = {
+            "iphone": { g:"180", r:"170", x2:"165", x4:"180", s:"190", b:"38%", d:"DPI: Standard (iOS Unity)" },
+            "samsung": { g:"200", r:"138", x2:"190", x4:"124", s:"143", b:"44%", d:"DPI OPTIMISÉ: 580" },
+            "xiaomi": { g:"200", r:"96", x2:"169", x4:"153", s:"17", b:"52%", d:"DPI OPTIMISÉ: 600" },
+            "android": { g:"180", r:"137", x2:"181", x4:"158", s:"125", b:"45%", d:"DPI OPTIMISÉ: 550" }
         };
 
-        // Fonction pour vérifier le code d'accès VIP
         function checkCode() {
-            let input = document.getElementById('accessCodeInput').value;
-            let lock = document.getElementById('lockScreen');
-            let app = document.getElementById('mainApp');
-            let btn = document.getElementById('unlockBtn');
-
-            // Fais vibrer le bouton au clic pour l'iPhone
-            if ('vibrate' in navigator) navigator.vibrate(50);
-
-            if (input.toLowerCase() === SECRET_ACCESS_CODE) {
-                // ACCESS GRANTED ✅
-                btn.innerHTML = "ACCESS GRANTED ✅";
-                btn.classList.add('access-granted');
-                document.getElementById('accessCodeInput').style.borderColor = "#00ff00";
-                
+            let input = document.getElementById('accessCode').value;
+            if(input.toLowerCase() === PASS) {
+                document.getElementById('unlockBtn').innerHTML = "ACCESS GRANTED ✅";
+                document.getElementById('unlockBtn').classList.add('access-granted');
                 setTimeout(() => {
-                    lock.style.top = "-110%"; // Fait disparaître l'écran de verrouillage
-                    app.style.display = "block"; // Affiche l'app
-                }, 1000);
+                    document.getElementById('lockScreen').style.top = "-110%";
+                    document.getElementById('mainApp').style.display = "block";
+                }, 800);
             } else {
-                // ACCESS DENIED ❌
-                btn.innerHTML = "ACCESS DENIED ❌";
-                btn.classList.add('access-denied');
-                document.getElementById('accessCodeInput').value = ""; // Efface le champ
-                document.getElementById('accessCodeInput').style.borderColor = "var(--main-red)";
-                
-                // Petit effet de vibration sur l'écran pour Android
-                if ('vibrate' in navigator) navigator.vibrate(300);
-
-                setTimeout(() => {
-                    btn.innerHTML = "UNLOCK VIP SETUP <i class='fas fa-key'></i>";
-                    btn.classList.remove('access-denied');
-                    document.getElementById('accessCodeInput').style.borderColor = "#333";
-                }, 1500);
+                alert("CODE INCORRECT");
             }
         }
 
-        // --- Fonctions de l'Application Principale ---
+        function act(t) { document.getElementById('log').innerHTML = t + " INJECTED ✅"; }
+        function resetSetup() { document.getElementById('setupArea').style.display = "none"; }
 
-        // Simulation de l'optimisation
-        function opti(type) {
-            let log = document.getElementById('log');
-            log.innerHTML = "INJECTING " + type + "...";
-            log.classList.add('active-glow');
-            setTimeout(() => { log.innerHTML = type + " INSTALLED ✅ | NEXT GEN SYNCED"; }, 1200);
-        }
-
-        // Réinitialisation du bouton quand on change de téléphone
-        function resetSetup() {
-            document.getElementById('setupArea').style.display = "none";
-            let btn = document.getElementById('btnLaunch');
-            btn.innerHTML = "GENERATE PRIVATE SENSI <i class='fas fa-cogs'></i>";
-            btn.style.background = "var(--main-red)";
-            btn.onclick = generateAndLaunch; // Remet la fonction de génération
-        }
-
-        // La fonction "Magique" qui génère les réglages
-        function generateAndLaunch() {
-            let log = document.getElementById('log');
-            let btn = document.getElementById('btnLaunch');
-            let setup = document.getElementById('setupArea');
-            let deviceSelect = document.getElementById('deviceSelect');
-            let selectedValue = deviceSelect.value;
-
-            // Vérifie si un téléphone est bien choisi d'abord
-            if (!selectedValue) {
-                log.innerHTML = "ERREUR: CHOISIS TON TÉLÉPHONE D'ABORD.";
-                log.style.color = "orange";
-                return;
-            }
-
-            // --- Étape 1 : Simulation de l'Injection (Le moment clé de la vidéo) ---
-            btn.innerHTML = "INJECTING REGEDITS... ⏳";
-            btn.style.background = "orange";
-            log.innerHTML = "SYSTEM STATUS: INJECTING F1N4L.X DATA...";
+        function generate() {
+            let dev = document.getElementById('deviceSelect').value;
+            if(!dev) { alert("Choisis un téléphone !"); return; }
             
-            if ('vibrate' in navigator) navigator.vibrate([100, 50, 100]); // Petites vibrations techniques
-
+            let btn = document.getElementById('btnLaunch');
+            btn.innerHTML = "INJECTING... ⏳";
+            
             setTimeout(() => {
-                log.innerHTML = "SENSI INSTALLED ! LAUNCHING GAME... ✅";
-                log.classList.add('active-glow');
-                btn.innerHTML = "LAUNCHING FREE FIRE... 🚀";
+                let s = data[dev];
+                document.getElementById('rGen').innerText = s.g;
+                document.getElementById('rRed').innerText = s.r;
+                document.getElementById('r2x').innerText = s.x2;
+                document.getElementById('r4x').innerText = s.x4;
+                document.getElementById('rSnip').innerText = s.s;
+                document.getElementById('rBtn').innerText = s.b;
+                document.getElementById('rDpi').innerText = s.d;
+                
+                document.getElementById('setupArea').style.display = "block";
+                document.getElementById('log').innerHTML = "SENSI LOADED! LAUNCHING FF...";
+                btn.innerHTML = "OPEN FREE FIRE 🚀";
                 btn.style.background = "#00ff00";
-
-                // --- Étape 2 : On génère TES sensibilités privées ---
-                let data = sensiDatabase[selectedValue];
-                
-                // On remplit les champs de la page résultats
-                document.getElementById('deviceDisplay').innerHTML = deviceSelect.options[deviceSelect.selectedIndex].text.split('|')[0];
-                document.getElementById('resGeneral').innerHTML = data.general;
-                document.getElementById('resRedDot').innerHTML = data.red;
-                document.getElementById('res2x').innerHTML = data.x2;
-                document.getElementById('res4x').innerHTML = data.x4;
-                document.getElementById('resSniper').innerHTML = data.sniper;
-                document.getElementById('resFree').innerHTML = data.free;
-                document.getElementById('resBouton').innerHTML = "BUTTON SIZE: <span class='one-tap-glow' style='font-weight:bold; font-size:14px;'>" + data.bouton + "</span>";
-                document.getElementById('resDpi').innerHTML = "VIP DPI / Technique:<br><span class='sensi-value' style='font-size:15px; color:#00ff00;'>" + data.dpi + " / Swipe Sec✅</span>";
-                
-                // On affiche la section privée
-                setup.style.display = "block";
-                setup.style.borderColor = "gold"; // Petit effet néon gold
-
-                // --- Étape 3 : On tente de lancer Free Fire (freefire://) ---
-                setTimeout(() => {
-                    // Deep Link Free Fire
-                    window.location.href = "freefire://"; 
-                    
-                    // Si après 2 secondes Free Fire ne s'est pas ouvert, c'est que le lien n'est pas supporté (ex: iOS hors App Store)
-                    setTimeout(() => {
-                        log.innerHTML = "SI LE JEU NE S'OUVRE PAS, LANCE-LE MANUELLEMENT. SENSI ACTIVE ✅";
-                        log.style.color = "gold";
-                        btn.innerHTML = "GENERATE PRIVATE SENSI <i class='fas fa-cogs'></i>";
-                        btn.style.background = "var(--main-red)";
-                        btn.onclick = generateAndLaunch; // Remet la fonction initiale
-                    }, 2000);
-                    
-                }, 1500); // Petit délai pour que l'utilisateur lise "INSTALLÉ"
-                
-            }, 2500); // Temps de la simulation d'injection
+                btn.onclick = () => { window.location.href = "freefire://"; };
+            }, 2000);
         }
     </script>
-
 </body>
 </html>
