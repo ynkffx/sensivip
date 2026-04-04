@@ -1,1 +1,54 @@
-F1N4L.X SENSI.
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1N4L.X SENSI - VIP BOT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --main-red: #ff0000; --dark-bg: #050505; --card-bg: #0e0e0e; --neon-red: 0 0 15px rgba(255, 0, 0, 0.6); }
+        body { background-color: var(--dark-bg); color: white; font-family: 'Arial Black', sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
+        header { width: 100%; padding: 25px; text-align: center; background: linear-gradient(to bottom, #1a0000, transparent); border-bottom: 1px solid #300000; }
+        .logo { font-size: 26px; font-weight: 900; letter-spacing: 3px; text-shadow: var(--neon-red); }
+        .logo span { color: var(--main-red); }
+        .container { width: 90%; max-width: 420px; padding: 20px 0; }
+        .sensi-card { background: var(--card-bg); border-radius: 12px; padding: 20px; margin-bottom: 20px; border-left: 4px solid var(--main-red); box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .slider-group { margin-bottom: 25px; }
+        .slider-header { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: bold; letter-spacing: 1px; }
+        input[type=range] { width: 100%; -webkit-appearance: none; background: #222; height: 4px; border-radius: 2px; outline: none; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; background: white; border: 3px solid var(--main-red); border-radius: 50%; cursor: pointer; box-shadow: var(--neon-red); }
+        .opti-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+        .opti-btn { background: #151515; border: 1px solid #222; padding: 18px; border-radius: 10px; text-align: center; transition: 0.2s; cursor: pointer; }
+        .opti-btn i { font-size: 22px; color: var(--main-red); margin-bottom: 10px; display: block; }
+        .opti-btn:active { background: #300000; border-color: var(--main-red); transform: translateY(2px); }
+        .launch-btn { width: 100%; background: var(--main-red); color: white; padding: 20px; border: none; border-radius: 5px; font-weight: 900; font-size: 18px; margin-top: 25px; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; box-shadow: var(--neon-red); }
+        .status { font-size: 11px; color: #555; margin-top: 15px; text-align: center; font-family: monospace; }
+        .active-glow { color: #00ff00 !important; text-shadow: 0 0 10px #00ff00; }
+    </style>
+</head>
+<body>
+    <header><div class="logo">F1N4L.X <span>SENSI</span></div></header>
+    <div class="container">
+        <div class="sensi-card">
+            <div class="slider-group">
+                <div class="slider-header"><span>AIM LOCK STABILITY</span><span style="color:var(--main-red)">ON</span></div>
+                <input type="range" min="0" max="100" value="95">
+            </div>
+            <div class="slider-group" style="margin-top:20px;">
+                <div class="slider-header"><span>HEADSHOT PRIORITY</span><span style="color:var(--main-red)">88%</span></div>
+                <input type="range" min="0" max="100" value="88">
+            </div>
+        </div>
+        <div class="opti-grid">
+            <div class="opti-btn" onclick="act('REGEDIT')"><i class="fas fa-code"></i><span style="font-size: 11px;">REGEDIT V2</span></div>
+            <div class="opti-btn" onclick="act('MACRO')"><i class="fas fa-crosshairs"></i><span style="font-size: 11px;">ULTRA MACRO</span></div>
+        </div>
+        <button class="launch-btn" onclick="launch()">GET SCRIPT NOW <i class="fas fa-bolt"></i></button>
+        <div class="status" id="log">SYSTEM STATUS: WAITING FOR INJECTION...</div>
+    </div>
+    <script>
+        function act(t){let e=document.getElementById("log");e.innerHTML="INJECTING "+t+"...",e.classList.add("active-glow"),setTimeout(()=>{e.innerHTML=t+" INSTALLED SUCCESSFULLY ✅"},1200)}
+        function launch(){window.location.href="script.js"}
+    </script>
+</body>
+</html> 
